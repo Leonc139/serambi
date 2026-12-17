@@ -1,0 +1,17 @@
+import clsx from "clsx";
+
+export type Variant = "primary" | "danger" | "secondary";
+
+const buttonStyles: Record<Variant, string> = {
+    primary: "bg-blue-600 text-white disabled:bg-gray-400 disabled:text-gray-600 hover:bg-blue-700 dark:disabled:bg-gray-700 dark:disabled:text-gray-500",
+    danger: "bg-red-600 text-white disabled:bg-gray-400 disabled:text-gray-600 hover:bg-red-700 dark:disabled:bg-gray-700 dark:disabled:text-gray-500",
+    secondary: "border border-blue-400 bg-white text-black disabled:bg-gray-400 disabled:text-gray-600 hover:bg-blue-50 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800 dark:disabled:bg-gray-700 dark:disabled:text-gray-500",
+};
+
+export function buttonClasses(variant: Variant = "primary", className?: string) {
+    return clsx(
+        "rounded-md px-3 py-2 text-sm font-medium sm:px-4 cursor-pointer disabled:cursor-not-allowed",
+        buttonStyles[variant],
+        className,
+    );
+}

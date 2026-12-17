@@ -1,0 +1,10 @@
+{
+  "regions": ["sin1"],
+  "installCommand": "npm install --prefix frontend/react-ts && npm install --prefix server",
+  "buildCommand": "npm run build --prefix frontend/react-ts",
+  "outputDirectory": "frontend/react-ts/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

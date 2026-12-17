@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskNest - Kelola Tugasmu</title>
+    <meta
+      name="description"
+      content="TaskNest: pengelola tugas dengan kategori, tenggat, dan mode gelap. Satu sarang untuk semua tugasmu."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TaskNest" />
+    <meta property="og:title" content="TaskNest: satu sarang untuk semua tugasmu" />
+    <meta
+      property="og:description"
+      content="Pengelola tugas dengan kategori, tenggat, dan mode gelap."
+    />
+    <meta property="og:url" content="https://tasknest-gilt.vercel.app/" />
+    <meta property="og:image" content="https://tasknest-gilt.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
