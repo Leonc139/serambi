@@ -32,11 +32,11 @@ export default function RegisterPage() {
     return (
         <AuthLayout
             title="Daftar"
-            subtitle="Daftar untuk bisa memulai tugasmu."
+            subtitle="Daftar untuk mulai belanja."
             footer={
                 <>
                     Sudah punya akun?{" "}
-                    <Link to="/login" className="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400">
+                    <Link to="/login" className="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-400">
                         Masuk
                     </Link>
                 </>

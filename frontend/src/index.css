@@ -2,13 +2,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Identitas visual: gray-* jadi netral hangat, blue-* jadi indigo (senada logo) */
+/* Identitas visual: gray-* jadi netral hangat, brand-* jadi indigo (senada logo) */
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-white: #fffefb;
 
-  --color-gray-50: #f7f5f1;
+  --color-gray-50: #faf8f3;
   --color-gray-100: #efeae2;
   --color-gray-200: #e6e0d6;
   --color-gray-300: #d3ccc0;
@@ -20,22 +20,25 @@
   --color-gray-900: #1d1a16;
   --color-gray-950: #14120f;
 
-  --color-blue-50: #eef2ff;
-  --color-blue-100: #e0e7ff;
-  --color-blue-200: #c7d2fe;
-  --color-blue-300: #a5b4fc;
-  --color-blue-400: #818cf8;
-  --color-blue-500: #6366f1;
-  --color-blue-600: #4f46e5;
-  --color-blue-700: #4338ca;
-  --color-blue-800: #3730a3;
-  --color-blue-900: #312e81;
-  --color-blue-950: #1e1b4b;
+  --color-brand-50: #ecf7f3;
+  --color-brand-100: #d3ede4;
+  --color-brand-200: #a8dbca;
+  --color-brand-300: #74c2ab;
+  --color-brand-400: #3fa388;
+  --color-brand-500: #1f8269;
+  --color-brand-600: #0f5c4a;
+  --color-brand-700: #0c4b3d;
+  --color-brand-800: #0a3b31;
+  --color-brand-900: #082f27;
+  --color-brand-950: #041b16;
+
+  --color-accent-500: #e8793a;
+  --color-accent-600: #d0652a;
 }
 
 .rdp-root {
-  --rdp-accent-color: #4f46e5;
-  --rdp-accent-background-color: #e0e7ff;
+  --rdp-accent-color: #0f5c4a;
+  --rdp-accent-background-color: #d3ede4;
 }
 
 @supports (appearance: base-select) {
@@ -68,11 +71,11 @@
 
   .custom-select option:hover,
   .custom-select option:focus {
-    background: #eef2ff;
+    background: #ecf7f3;
   }
 
   .custom-select option:checked {
-    color: #4f46e5;
+    color: #0f5c4a;
     font-weight: 600;
   }
 
@@ -88,7 +91,7 @@
   }
 
   .dark .custom-select option:checked {
-    color: #818cf8;
+    color: #3fa388;
   }
 }
 
@@ -99,6 +102,6 @@ html.dark {
 
 /* kalender */
 .dark .rdp-root {
-  --rdp-accent-color: #818cf8;
-  --rdp-accent-background-color: #312e81;
+  --rdp-accent-color: #3fa388;
+  --rdp-accent-background-color: #082f27;
 }

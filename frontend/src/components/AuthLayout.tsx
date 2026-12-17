@@ -15,12 +15,12 @@ export default function AuthLayout({ title, subtitle, footer, children }: AuthLa
                 <ThemeToggle />
             </div>
 
-            <div className="flex items-center gap-2 text-3xl font-bold text-blue-600 dark:text-blue-400">
+            <div className="flex items-center gap-2 text-3xl font-bold text-brand-600 dark:text-brand-400">
                 <img src="/logo.svg" alt="" className="size-9" />
-                TaskNest
+                Serambi
             </div>
             <p className="mt-2 mb-6 text-center text-sm text-gray-500 dark:text-gray-400">
-                Satu sarang untuk semua tugasmu.
+                Serambi dan Belanja santai dari serambi rumah.
             </p>
 
             <div className="w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-6 shadow-lg dark:border-gray-800 dark:bg-gray-900">

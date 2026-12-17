@@ -16,10 +16,10 @@ function Layout() {
                 <div className={`${container} py-3 flex items-center justify-between`}>
                     <Link
                         to="/"
-                        className="flex items-center gap-2 text-xl font-bold text-blue-600 dark:text-blue-400"
+                        className="flex items-center gap-2 text-xl font-bold text-brand-600 dark:text-brand-400"
                     >
                         <img src="/logo.svg" alt="" className="size-6" />
-                        TaskNest
+                        Serambi
                     </Link>
 
                     <div className="flex items-center gap-3">

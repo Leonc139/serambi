@@ -23,7 +23,7 @@ function DeleteAccountForm({ onCancel }: { onCancel: () => void }) {
     return (
         <form className="flex flex-col gap-4" onSubmit={handleSubmit((data) => mutate(data))}>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-                Semua tugas dan kategorimu akan dihapus permanen dan tidak bisa dikembalikan.
+                Akunmu akan dihapus permanen dan tidak bisa dikembalikan.
                 Masukkan password untuk melanjutkan.
             </p>
 

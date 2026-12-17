@@ -36,12 +36,12 @@ export default function ChangePasswordPage() {
 
     return (
         <section className="mx-auto flex w-full max-w-md flex-col gap-4">
-            <Link to="/" className="flex items-center gap-2 self-start text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
+            <Link to="/" className="flex items-center gap-2 self-start text-sm text-gray-500 hover:text-brand-600 dark:text-gray-400 dark:hover:text-brand-400">
                 <CircleArrowLeft aria-hidden="true" className="size-4" />
                 Kembali ke daftar
             </Link>
 
-            <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl dark:text-blue-400">Ganti password</h1>
+            <h1 className="text-2xl font-bold text-brand-600 sm:text-3xl dark:text-brand-400">Ganti password</h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
                 Setelah diganti, perangkat lain yang sedang masuk akan keluar otomatis.
             </p>

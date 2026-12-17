@@ -8,7 +8,7 @@ const Select = ({ className, ...props }: SelectProps) => {
     return (
         <div className="relative w-full">
             <select
-                className={clsx("custom-select w-full appearance-none rounded-md border border-gray-300 bg-white pl-3 pr-8 py-1.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 aria-invalid:border-red-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-blue-900", className)}
+                className={clsx("custom-select w-full appearance-none rounded-md border border-gray-300 bg-white pl-3 pr-8 py-1.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 aria-invalid:border-red-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-brand-900", className)}
                 {...props}
             />
 

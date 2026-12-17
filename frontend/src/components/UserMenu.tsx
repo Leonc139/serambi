@@ -39,7 +39,7 @@ export default function UserMenu({ username }: { username: string }) {
             >
                 <span
                     aria-hidden="true"
-                    className="flex size-8 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700 dark:bg-blue-900 dark:text-blue-200"
+                    className="flex size-8 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700 dark:bg-brand-900 dark:text-brand-200"
                 >
                     {username.charAt(0).toUpperCase()}
                 </span>

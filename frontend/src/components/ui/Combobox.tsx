@@ -147,8 +147,8 @@ export default function Combobox({ id, options, value, draftLabel, onChange, pla
                                     onMouseEnter={() => setActiveIndex(index)}
                                     className={clsx(
                                         "cursor-pointer px-3 py-2",
-                                        index === active ? "bg-blue-50 dark:bg-gray-800" : "bg-white dark:bg-gray-900",
-                                        option.value === value && "font-medium text-blue-600 dark:text-blue-400",
+                                        index === active ? "bg-brand-50 dark:bg-gray-800" : "bg-white dark:bg-gray-900",
+                                        option.value === value && "font-medium text-brand-600 dark:text-brand-400",
                                     )}
                                 >
                                     {option.label}
@@ -162,8 +162,8 @@ export default function Combobox({ id, options, value, draftLabel, onChange, pla
                                     onClick={() => handleChoose(filtered.length)}
                                     onMouseEnter={() => setActiveIndex(filtered.length)}
                                     className={clsx(
-                                        "cursor-pointer px-3 py-2 text-blue-600 dark:text-blue-400",
-                                        active === filtered.length ? "bg-blue-50 dark:bg-gray-800" : "bg-white dark:bg-gray-900",
+                                        "cursor-pointer px-3 py-2 text-brand-600 dark:text-brand-400",
+                                        active === filtered.length ? "bg-brand-50 dark:bg-gray-800" : "bg-white dark:bg-gray-900",
                                     )}
                                 >
                                     Buat &quot;{trimmed}&quot;
