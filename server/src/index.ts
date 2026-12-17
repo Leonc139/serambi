@@ -4,7 +4,7 @@ import path from "node:path";
 import app from "./app";
 
 const PORT = Number(process.env.PORT) || 3002;
-const frontendDist = path.join(__dirname, "../../frontend/react-ts/dist");
+const frontendDist = path.join(__dirname, "../../frontend/dist");
 
 async function start() {
     await initDb();

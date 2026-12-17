@@ -8,10 +8,6 @@ import { lazy } from "react"
 import { Route, Routes } from "react-router"
 
 // dimuat saat dibutuhkan, bukan di awal
-const CategoriesPage = lazy(() => import("@/pages/Category/CategoriesPage"))
-const TaskDetailPage = lazy(() => import("@/pages/Task/TaskDetailPage"))
-const TaskFormPage = lazy(() => import("@/pages/Task/TaskFormPage"))
-const TaskListPage = lazy(() => import("@/pages/Task/TaskListPage"))
 const ChangePasswordPage = lazy(() => import("@/pages/Account/ChangePasswordPage"))
 
 function App() {
@@ -24,13 +20,9 @@ function App() {
       </Route>
 
       <Route element={<Layout />}>
+        <Route path="/" element={<h1>Serambi</h1>} />
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<TaskListPage />} />
-          <Route path="/tasks/new" element={<TaskFormPage />} />
-          <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
-          <Route path="/tasks/:id" element={<TaskDetailPage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/account/password" element={<ChangePasswordPage />} />
         </Route>
 

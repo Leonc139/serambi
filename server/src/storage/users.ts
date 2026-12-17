@@ -63,12 +63,9 @@ export async function updatePassword(id: number, newPassword: string) {
 
 export async function deleteAccount(userId: number) {
     await db.batch([
-        { sql: "DELETE FROM tasks WHERE user_id = ?", args: [userId] },
-        { sql: "DELETE FROM categories WHERE user_id = ?", args: [userId] },
         { sql: "DELETE FROM sessions WHERE user_id = ?", args: [userId] },
         // cari email milik pengguna dengan id ini, lalu hapus semua catatan percobaan login atas email itu
         { sql: "DELETE FROM login_attempts WHERE email = (SELECT email FROM users WHERE id = ?)", args: [userId] },
-        { sql: "DELETE FROM subtasks WHERE user_id = ?", args: [userId] },
         { sql: "DELETE FROM users WHERE id = ?", args: [userId] }
     ], "write")
 }

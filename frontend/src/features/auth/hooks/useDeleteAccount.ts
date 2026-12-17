@@ -1,14 +1,13 @@
-import { logout } from "@/features/auth/api";
+import { deleteAccount } from "@/features/auth/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-export function useLogout() {
+export function useDeleteAccount() {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: logout,
+        mutationFn: deleteAccount,
         onSuccess: () => {
             queryClient.setQueryData(["me"], null)
-            queryClient.removeQueries({ queryKey: ["tasks"] })
         }
     })
 }
