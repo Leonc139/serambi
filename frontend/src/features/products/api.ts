@@ -25,3 +25,12 @@ export async function getCategories(): Promise<Category[]> {
     const data = await response.json()
     return categoriesSchema.parse(data)
 }
+
+export async function getDetailProduct(id: string): Promise<Product> {
+    const response = await request(`${PRODUCT_URL}/${id}`)
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal mengambil detail produk"))
+
+    const data = await response.json()
+    return productSchema.parse(data)
+}
