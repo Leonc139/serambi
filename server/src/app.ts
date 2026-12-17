@@ -3,6 +3,7 @@ import cors from "cors"
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware/requireAuth";
 import { createAuthRouter } from "./routes/auth";
+import { createProductsRouter } from "./routes/products";
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(cors({
 app.use(cookieParser());
 
 app.use("/api/auth", createAuthRouter())
+app.use("/api", createProductsRouter())
 
 app.use("/api", (_req, res) => {
     res.status(404).json({ message: "Alamat tidak ditemukan" })
