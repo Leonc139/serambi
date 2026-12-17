@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch --env-file=.env src/index.ts",
     "start": "tsx src/index.ts",
-    "migrate": "tsx --env-file=.env src/migrate.ts"
+    "migrate": "tsx --env-file=.env src/migrate.ts",
+    "seed": "tsx --env-file=.env src/seed.ts"
   },
   "keywords": [],
   "author": "",

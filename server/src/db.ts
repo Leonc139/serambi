@@ -31,6 +31,25 @@ export async function initDb() {
             attempted_at INTEGER NOT NULL
         )
     `);
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS categories (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL UNIQUE
+        )
+    `);
+
+    await db.execute(`
+       CREATE TABLE IF NOT EXISTS products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        price INTEGER NOT NULL,
+        stock INTEGER NOT NULL DEFAULT 0,
+        image_url TEXT NOT NULL,
+        category_id INTEGER NOT NULL
+       ) 
+    `);
 }
 
 export default db;
