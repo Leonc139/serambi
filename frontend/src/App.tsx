@@ -9,6 +9,7 @@ import { Route, Routes } from "react-router"
 
 // dimuat saat dibutuhkan, bukan di awal
 const ChangePasswordPage = lazy(() => import("@/pages/Account/ChangePasswordPage"))
+const HomePage = lazy(() => import("@/pages/Home/HomePage"))
 
 function App() {
   return (
@@ -20,7 +21,7 @@ function App() {
       </Route>
 
       <Route element={<Layout />}>
-        <Route path="/" element={<h1>Serambi</h1>} />
+        <Route path="/" element={<HomePage />} />
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>
           <Route path="/account/password" element={<ChangePasswordPage />} />
