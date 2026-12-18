@@ -11,6 +11,7 @@ import { Route, Routes } from "react-router"
 const ChangePasswordPage = lazy(() => import("@/pages/Account/ChangePasswordPage"))
 const HomePage = lazy(() => import("@/pages/Home/HomePage"))
 const ProductDetailPage = lazy(() => import("@/pages/Product/ProductDetailPage"))
+const CartPage = lazy(() => import("@/pages/Cart/CartPage"))
 
 function App() {
   return (
@@ -24,6 +25,8 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/products/:id" element={<ProductDetailPage />} />
+        <Route path="/cart" element={<CartPage />} />
+
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>
           <Route path="/account/password" element={<ChangePasswordPage />} />

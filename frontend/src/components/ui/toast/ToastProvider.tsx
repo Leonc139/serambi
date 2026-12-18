@@ -36,7 +36,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
             <div
                 role="status"
-                className="pointer-events-none fixed inset-x-4 top-20 z-50 flex flex-col gap-2 sm:inset-x-auto sm:right-4 sm:w-80"
+                className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2 sm:inset-x-auto sm:top-20 sm:right-4 sm:bottom-auto sm:w-80"
             >
                 {toasts.map((item) => (
                     <div

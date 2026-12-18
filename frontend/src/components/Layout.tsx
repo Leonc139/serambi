@@ -17,8 +17,8 @@ function Layout() {
 
     return (
         <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-            <header className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div className={`${container} py-3 flex items-center justify-between`}>
+            <header className="sticky top-0 z-10 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+                <div className={`${container} h-16 flex items-center justify-between`}>
                     <Link
                         to="/"
                         className="flex items-center gap-2 text-xl font-bold text-brand-600 dark:text-brand-400"
