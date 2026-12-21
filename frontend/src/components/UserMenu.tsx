@@ -1,7 +1,7 @@
 import DeleteAccountDialog from "@/components/ui/DeleteAccountDialog";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useDismiss } from "@/lib/useDismiss";
-import { ChevronDown, KeyRound, LogOut, Trash2 } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, Package, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 
@@ -54,6 +54,10 @@ export default function UserMenu({ username }: { username: string }) {
                     id="menu-pengguna"
                     className="absolute right-0 z-20 mt-2 w-52 rounded-xl border border-gray-200 bg-white p-1 shadow-lg dark:border-gray-800 dark:bg-gray-900"
                 >
+                    <Link to="/orders" onClick={() => setOpen(false)} className={itemClasses}>
+                        <Package aria-hidden="true" className="size-4" />
+                        Riwayat pesanan
+                    </Link>
                     <Link to="/account/password" onClick={() => setOpen(false)} className={itemClasses}>
                         <KeyRound aria-hidden="true" className="size-4" />
                         Ganti password

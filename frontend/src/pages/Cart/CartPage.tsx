@@ -1,11 +1,12 @@
 import { buttonClasses } from "@/components/ui/button/buttonClasses"
+import EmptyState from "@/components/ui/EmptyState"
 import ErrorState from "@/components/ui/ErrorState"
 import Input from "@/components/ui/Input"
 import LoadingState from "@/components/ui/LoadingState"
 import { useCart } from "@/features/cart/store"
 import { useProducts } from "@/features/products/hooks/useProducts"
 import { formatRupiah } from "@/lib/format"
-import { Minus, Plus, Trash2 } from "lucide-react"
+import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react"
 import { Link } from "react-router"
 
 const stepButton = "flex size-8 cursor-pointer items-center justify-center rounded-md border border-gray-300 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:hover:bg-gray-800"
@@ -27,10 +28,12 @@ export default function CartPage() {
 
     if (lines.length === 0) {
         return (
-            <div className="py-10 text-center">
-                <p className="text-gray-500 dark:text-gray-400">Keranjangmu masih kosong.</p>
-                <Link to="/" className={buttonClasses("primary", "mt-4 inline-block")}>Mulai belanja</Link>
-            </div>
+            <EmptyState
+                icon={ShoppingCart}
+                message="Keranjangmu masih kosong"
+                description="Yuk, pilih produk yang kamu suka."
+                action={<Link to="/" className={buttonClasses("primary", "inline-block")}>Mulai belanja</Link>}
+            />
         )
     }
 

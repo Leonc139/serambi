@@ -1,3 +1,4 @@
+import Button from "@/components/ui/button/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import Input from "@/components/ui/Input";
@@ -6,6 +7,7 @@ import Select from "@/components/ui/Select";
 import { useCategories } from "@/features/products/hooks/useCategories";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { capitalize, formatRupiah } from "@/lib/format";
+import { SearchX } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 
 export default function HomePage() {
@@ -45,7 +47,12 @@ export default function HomePage() {
                 </Select>
             </div>
             {filtered.length === 0 ? (
-                <EmptyState message="Produk tidak ditemukan" />
+                <EmptyState
+                    icon={SearchX}
+                    message="Produk tidak ditemukan"
+                    description="Coba kata kunci atau kategori lain."
+                    action={<Button onClick={() => setParams({}, { replace: true })}>Hapus filter</Button>}
+                />
             ) : (
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {filtered.map((product) => (
