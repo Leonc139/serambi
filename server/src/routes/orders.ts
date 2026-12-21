@@ -1,9 +1,14 @@
 import { Router } from "express";
 import { checkoutSchema } from "../schema";
-import { CheckoutError, createOrder } from "../storage/orders";
+import { CheckoutError, createOrder, findOrder, listOrders } from "../storage/orders";
+import { parseId } from "../lib/parseId";
 
 export function createOrderRouter() {
     const router = Router();
+
+    router.get("/", async (_req, res) => {
+        res.json(await listOrders(res.locals.userId))
+    })
 
     router.post("/", async (req, res) => {
         // 1. bentuk kirimannya benar?
@@ -26,6 +31,18 @@ export function createOrderRouter() {
             }
             throw error
         }
+    })
+
+    router.get("/:id", async (req, res) => {
+        const id = parseId(req.params.id)
+        const order = id ? await findOrder(res.locals.userId, id) : undefined
+
+        if (!order) {
+            res.status(404).json({ message: "Detail pesanan tidak ditemukan" })
+            return
+        }
+
+        res.json(order)
     })
 
     return router

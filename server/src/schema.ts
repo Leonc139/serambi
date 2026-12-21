@@ -43,6 +43,30 @@ export const checkoutSchema = z.object({
     })).min(1)
 })
 
+export const orderSchema = z.object({
+    // kolom untuk daftar: id, total, createdAt
+    id: z.number(),
+    total: z.number().int(),
+    createdAt: z.string()
+})
+
+export const orderItemSchema = z.object({
+    // productId, name, price, quantity
+    productId: z.number(),
+    name: z.string(),
+    price: z.number().int(),
+    quantity: z.number().int().positive().max(99)
+})
+
+export const orderDetailSchema = orderSchema.extend({
+    // recipient, phone, address, dan items (array dari orderItemSchema)
+    recipient: z.string().trim().min(1).max(100),
+    phone: z.string().trim().min(8).max(20),
+    address: z.string().trim().min(10).max(300),
+    items: z.array(orderItemSchema).min(1)
+})
+
+
 /* TYPE */
 export type RegisterInput = z.infer<typeof registerSchema>
 export type ChangePassword = z.infer<typeof changePasswordSchema>
@@ -50,3 +74,5 @@ export type DeleteAccount = z.infer<typeof deleteAccountSchema>
 export type Category = z.infer<typeof categorySchema>
 export type Product = z.infer<typeof productSchema>
 export type CheckoutInput = z.infer<typeof checkoutSchema>
+export type Order = z.infer<typeof orderSchema>
+export type OrderDetail = z.infer<typeof orderDetailSchema>

@@ -1,7 +1,7 @@
 import type { Transaction } from "@libsql/client";
 import * as z from "zod";
 import db from "../db";
-import type { CheckoutInput } from "../schema";
+import { OrderDetail, orderDetailSchema, orderSchema, type CheckoutInput, type Order } from "../schema";
 
 // kesalahan yang pesannya boleh ditampilkan ke pengguna
 export class CheckoutError extends Error { }
@@ -69,4 +69,31 @@ export async function createOrder(userId: number, input: CheckoutInput): Promise
     } finally {
         tx.close()
     }
+}
+
+export async function listOrders(userId: number): Promise<Order[]> {
+    const result = await db.execute({
+        sql: "SELECT id, total, created_at AS createdAt FROM orders WHERE user_id = ? ORDER BY id DESC",
+        args: [userId]
+    })
+    return result.rows.map((row) => orderSchema.parse(row))
+}
+
+export async function findOrder(userId: number, orderId: number): Promise<OrderDetail | undefined> {
+    // ambil data pesanannya
+    const order = await db.execute({
+        sql: "SELECT id, total, recipient, phone, address, created_at AS createdAt FROM orders WHERE id = ? AND user_id = ?",
+        args: [orderId, userId]
+    })
+
+    const row = order.rows[0]
+    if (!row) return undefined
+
+    // ambil barang di pesanan itu 
+    const items = await db.execute({
+        sql: "SELECT product_id AS productId, name, price, quantity FROM order_items WHERE order_id = ?",
+        args: [orderId]
+    })
+
+    return orderDetailSchema.parse({ ...row, items: items.rows })
 }
