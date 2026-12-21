@@ -12,6 +12,7 @@ const ChangePasswordPage = lazy(() => import("@/pages/Account/ChangePasswordPage
 const HomePage = lazy(() => import("@/pages/Home/HomePage"))
 const ProductDetailPage = lazy(() => import("@/pages/Product/ProductDetailPage"))
 const CartPage = lazy(() => import("@/pages/Cart/CartPage"))
+const CheckoutPage = lazy(() => import("@/pages/Checkout/CheckoutPage"))
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>
           <Route path="/account/password" element={<ChangePasswordPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
         </Route>
 
         {/* alamat tidak dikenal */}
