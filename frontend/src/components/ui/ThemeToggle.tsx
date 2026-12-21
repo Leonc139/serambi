@@ -1,7 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useState } from "react";
 
-function ThemeToggle() {
+function ThemeToggle({ menuClassName }: { menuClassName?: string }) {
     const [isDark, setIsDark] = useState(() =>
         document.documentElement.classList.contains("dark"),
     );
@@ -13,18 +13,18 @@ function ThemeToggle() {
         setIsDark(next);
     }
 
+    const label = isDark ? "Mode terang" : "Mode gelap"
+    const Icon = isDark ? Sun : Moon
+
     return (
         <button
             type="button"
             onClick={toggle}
-            aria-label={isDark ? "Pakai mode terang" : "Pakai mode gelap"}
-            className="rounded-md p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+            aria-label={label}
+            className={menuClassName ?? "cursor-pointer rounded-md p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"}
         >
-            {isDark ? (
-                <Sun aria-hidden="true" className="size-5" />
-            ) : (
-                <Moon aria-hidden="true" className="size-5" />
-            )}
+            <Icon aria-hidden="true" className={menuClassName ? "size-4" : "size-5"} />
+            {menuClassName && label}
         </button>
     );
 }

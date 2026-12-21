@@ -1,4 +1,5 @@
 import DeleteAccountDialog from "@/components/ui/DeleteAccountDialog";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useDismiss } from "@/lib/useDismiss";
 import { ChevronDown, KeyRound, LogOut, Package, Trash2 } from "lucide-react";
@@ -62,6 +63,7 @@ export default function UserMenu({ username }: { username: string }) {
                         <KeyRound aria-hidden="true" className="size-4" />
                         Ganti password
                     </Link>
+                    <ThemeToggle menuClassName={itemClasses} />
                     <button type="button" disabled={isPending} onClick={() => logout()} className={itemClasses}>
                         <LogOut aria-hidden="true" className="size-4" />
                         {isPending ? "Keluar..." : "Keluar"}

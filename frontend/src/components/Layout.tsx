@@ -28,14 +28,20 @@ function Layout() {
                     </Link>
 
                     <div className="flex items-center gap-3">
+                        {!user && <ThemeToggle />}
+
                         <Link to="/cart" aria-label={`Keranjang, ${count} barang`} className="relative p-1">
                             <ShoppingCart aria-hidden="true" className="size-5" />
                             {count > 0 && (
                                 <span className="absolute -top-1 -right-2 min-w-5 rounded-full bg-accent-500 px-1 text-center text-xs font-bold text-white">{count}</span>
                             )}
                         </Link>
-                        <ThemeToggle />
-                        {user && <UserMenu username={user.username} />}
+
+                        {user ? (
+                            <UserMenu username={user.username} />
+                        ) : (
+                            <Link to="/login" className="text-sm font-medium text-brand-600 dark:text-brand-400">Masuk</Link>
+                        )}
                     </div>
                 </div>
             </header>
