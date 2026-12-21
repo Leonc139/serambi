@@ -10,5 +10,27 @@ export const orderCreatedSchema = z.object({
     id: z.number()
 })
 
+export const orderSchema = z.object({
+    id: z.number(),
+    total: z.number(),
+    createdAt: z.string()
+})
+
+export const orderItemSchema = z.object({
+    productId: z.number(),
+    name: z.string(),
+    price: z.number(),
+    quantity: z.number()
+})
+
+export const orderDetailSchema = orderSchema.extend({
+    recipient: z.string(),
+    phone: z.string(),
+    address: z.string(),
+    items: z.array(orderItemSchema)
+})
+
 export type CheckoutForm = z.infer<typeof checkoutFormSchema>
 export type OrderCreated = z.infer<typeof orderCreatedSchema>
+export type Order = z.infer<typeof orderSchema>
+export type OrderDetail = z.infer<typeof orderDetailSchema>

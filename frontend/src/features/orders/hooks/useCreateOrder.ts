@@ -11,6 +11,7 @@ export function useCreateOrder() {
         onSuccess: () => {
             clear()
             queryClient.invalidateQueries({ queryKey: ["products"] })
+            queryClient.invalidateQueries({ queryKey: ["orders"] })
         }
     })
 }

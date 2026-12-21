@@ -8,6 +8,7 @@ export function useDeleteAccount() {
         mutationFn: deleteAccount,
         onSuccess: () => {
             queryClient.setQueryData(["me"], null)
+            queryClient.removeQueries({ queryKey: ["orders"] })
         }
     })
 }

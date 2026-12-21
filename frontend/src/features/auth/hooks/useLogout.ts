@@ -8,6 +8,7 @@ export function useLogout() {
         mutationFn: logout,
         onSuccess: () => {
             queryClient.setQueryData(["me"], null)
+            queryClient.removeQueries({ queryKey: ["orders"] })   
         }
     })
 }
