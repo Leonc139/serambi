@@ -14,6 +14,7 @@ const ProductDetailPage = lazy(() => import("@/pages/Product/ProductDetailPage")
 const CartPage = lazy(() => import("@/pages/Cart/CartPage"))
 const CheckoutPage = lazy(() => import("@/pages/Checkout/CheckoutPage"))
 const OrderListPage = lazy(() => import("@/pages/Order/OrderListPage"))
+const OrderDetailPage = lazy(() => import("@/pages/Order/OrderDetailPage"))
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
           <Route path="/account/password" element={<ChangePasswordPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/orders" element={<OrderListPage />} />
+          <Route path="/orders/:id" element={<OrderDetailPage />} />
         </Route>
 
         {/* alamat tidak dikenal */}
