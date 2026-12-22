@@ -29,7 +29,8 @@ export async function insertUser(input: RegisterInput) {
     return {
         id: Number(result.lastInsertRowid),
         username: input.username,
-        email: input.email
+        email: input.email,
+        role: "customer"
     }
 }
 

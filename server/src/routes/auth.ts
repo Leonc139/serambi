@@ -65,7 +65,8 @@ export function createAuthRouter() {
         res.status(200).json({
             id: user.id,
             username: user.username,
-            email: user.email
+            email: user.email,
+            role: user.role
         });
     })
 

@@ -3,7 +3,8 @@ import * as z from "zod"
 export const userSchema = z.object({
     id: z.number(),
     username: z.string(),
-    email: z.string()
+    email: z.string(),
+    role: z.string()
 })
 
 export const registerSchema = z.object({
