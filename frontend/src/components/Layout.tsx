@@ -38,7 +38,7 @@ function Layout() {
                         </Link>
 
                         {user ? (
-                            <UserMenu username={user.username} />
+                            <UserMenu username={user.username} role={user.role} />
                         ) : (
                             <Link to="/login" className="text-sm font-medium text-brand-600 dark:text-brand-400">Masuk</Link>
                         )}
