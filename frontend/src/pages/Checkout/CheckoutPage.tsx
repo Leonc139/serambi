@@ -41,9 +41,9 @@ export default function CheckoutPage() {
     //         Kalau berhasil: toast, lalu pindah ke "/"
     const onSubmit = (data: CheckoutForm) => {
         mutate({ ...data, items }, {
-            onSuccess: () => {
+            onSuccess: (order) => {
                 toast("Pesanan berhasil dibuat")
-                navigate("/")
+                navigate(`/orders/${order.id}`)
             }
         });
     };

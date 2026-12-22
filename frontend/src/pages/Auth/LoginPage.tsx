@@ -8,7 +8,7 @@ import { useLogin } from "@/features/auth/hooks/useLogin";
 import { loginSchema, type LoginInput } from "@/features/auth/schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 export default function LoginPage() {
     const {
@@ -22,10 +22,11 @@ export default function LoginPage() {
 
     const { mutate, isPending, error } = useLogin();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const onSubmit = (data: LoginInput) => {
         mutate(data, {
-            onSuccess: () => navigate("/")
+            onSuccess: () => navigate(location.state?.from ?? "/", { replace: true })
         });
     };
 
