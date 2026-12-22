@@ -59,11 +59,19 @@ export const orderItemSchema = z.object({
 })
 
 export const orderDetailSchema = orderSchema.extend({
-    // recipient, phone, address, dan items (array dari orderItemSchema)
-    recipient: z.string().trim().min(1).max(100),
-    phone: z.string().trim().min(8).max(20),
-    address: z.string().trim().min(10).max(300),
-    items: z.array(orderItemSchema).min(1)
+    recipient: z.string(),
+    phone: z.string(),
+    address: z.string(),
+    items: z.array(orderItemSchema)
+})
+
+export const productInputSchema = z.object({
+    name: z.string().trim().min(1).max(100),
+    description: z.string().trim().min(1).max(1000),
+    price: z.number().int().positive(),
+    stock: z.number().int().nonnegative(),
+    imageUrl: z.url(),
+    categoryId: z.number().int().positive()
 })
 
 
@@ -76,3 +84,4 @@ export type Product = z.infer<typeof productSchema>
 export type CheckoutInput = z.infer<typeof checkoutSchema>
 export type Order = z.infer<typeof orderSchema>
 export type OrderDetail = z.infer<typeof orderDetailSchema>
+export type ProductInput = z.infer<typeof productInputSchema>
