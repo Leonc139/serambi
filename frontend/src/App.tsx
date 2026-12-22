@@ -1,3 +1,4 @@
+import AdminRoute from "@/components/AdminRoute"
 import GuestRoute from "@/components/GuestRoute"
 import Layout from "@/components/Layout"
 import ProtectedRoute from "@/components/ProtectedRoute"
@@ -15,6 +16,7 @@ const CartPage = lazy(() => import("@/pages/Cart/CartPage"))
 const CheckoutPage = lazy(() => import("@/pages/Checkout/CheckoutPage"))
 const OrderListPage = lazy(() => import("@/pages/Order/OrderListPage"))
 const OrderDetailPage = lazy(() => import("@/pages/Order/OrderDetailPage"))
+const AdminProductsPage = lazy(() => import("@/pages/Admin/AdminProductsPage"))
 
 function App() {
   return (
@@ -36,6 +38,10 @@ function App() {
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/orders" element={<OrderListPage />} />
           <Route path="/orders/:id" element={<OrderDetailPage />} />
+        </Route>
+
+        <Route element={<AdminRoute />}>
+          <Route path="/admin/products" element={<AdminProductsPage />} />
         </Route>
 
         {/* alamat tidak dikenal */}
