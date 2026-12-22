@@ -11,7 +11,8 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
     }
 
     // titipkan id user untuk dipakai route
-    res.locals.userId = user?.id;
+    res.locals.userId = user.id;
+    res.locals.role = user.role;
 
     next();
 }

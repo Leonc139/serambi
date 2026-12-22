@@ -32,7 +32,7 @@ export async function deleteSession(id: string) {
 export async function findUserBySession(id: string) {
     const result = await db.execute({
         sql: `
-            SELECT users.id, users.username, users.email
+            SELECT users.id, users.username, users.email, users.role
             FROM sessions
             JOIN users ON users.id = sessions.user_id
             WHERE sessions.id = ? AND sessions.expires_at > ?

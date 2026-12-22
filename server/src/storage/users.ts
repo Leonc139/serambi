@@ -7,7 +7,8 @@ export const userRowSchema = z.object({
     id: z.number(),
     username: z.string(),
     email: z.email(),
-    password_hash: z.string()
+    password_hash: z.string(),
+    role: z.string()
 })
 
 export async function userExists(email: string, username: string): Promise<boolean> {
@@ -34,7 +35,7 @@ export async function insertUser(input: RegisterInput) {
 
 export async function findUserByEmail(email: string) {
     const result = await db.execute({
-        sql: "SELECT id, username, email, password_hash FROM users WHERE email = ?",
+        sql: "SELECT id, username, email, password_hash, role FROM users WHERE email = ?",
         args: [email]
     })
     const row = result.rows[0];
