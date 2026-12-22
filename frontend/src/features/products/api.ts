@@ -1,4 +1,4 @@
-import { categorySchema, productSchema, type Category, type Product } from "@/features/products/schema";
+import { categorySchema, productSchema, type Category, type Product, type ProductInput } from "@/features/products/schema";
 import { errorMessage, request } from "@/lib/request";
 import * as z from "zod";
 
@@ -33,4 +33,42 @@ export async function getDetailProduct(id: string): Promise<Product> {
 
     const data = await response.json()
     return productSchema.parse(data)
+}
+
+export async function createProduct(input: ProductInput): Promise<Product> {
+    const response = await request(PRODUCT_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(input)
+    })
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal menambah produk"))
+
+    const data = await response.json()
+    return productSchema.parse(data)
+}
+
+export async function updateProduct(id: number, input: ProductInput): Promise<Product> {
+    const response = await request(`${PRODUCT_URL}/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(input)
+    })
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal mengubah produk"))
+
+    const data = await response.json()
+    return productSchema.parse(data)
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+    const response = await request(`${PRODUCT_URL}/${id}`, {
+        method: "DELETE"
+    })
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal menghapus produk"))
 }
