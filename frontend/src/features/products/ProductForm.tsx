@@ -1,5 +1,4 @@
 import Button from "@/components/ui/button/Button";
-import { buttonClasses } from "@/components/ui/button/buttonClasses";
 import ErrorState from "@/components/ui/ErrorState";
 import FormAlert from "@/components/ui/FormAlert";
 import FormField from "@/components/ui/FormField";
@@ -12,7 +11,6 @@ import { useCategories } from "@/features/products/hooks/useCategories";
 import { productInputSchema, type ProductInput } from "@/features/products/schema"
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { Link } from "react-router";
 
 type ProductFormProps = {
     defaultValues?: ProductInput | undefined;
@@ -20,6 +18,7 @@ type ProductFormProps = {
     isPending: boolean;
     errorMessage?: string | undefined;
     onSubmit: (data: ProductInput) => void;
+    onCancel: () => void;
 }
 
 export default function ProductForm({
@@ -27,7 +26,8 @@ export default function ProductForm({
     submitLabel,
     isPending,
     errorMessage,
-    onSubmit
+    onSubmit,
+    onCancel
 }: ProductFormProps) {
     const {
         register,
@@ -91,7 +91,7 @@ export default function ProductForm({
             {errorMessage && <FormAlert>{errorMessage}</FormAlert>}
 
             <div className="flex justify-end gap-2">
-                <Link to="/admin/products" className={buttonClasses("secondary")}>Batal</Link>
+                <Button variant="secondary" onClick={onCancel}>Batal</Button>
                 <Button type="submit" disabled={isPending}>
                     {isPending ? "Menyimpan..." : submitLabel}
                 </Button>

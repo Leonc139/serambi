@@ -36,9 +36,20 @@
   --color-accent-600: #d0652a;
 }
 
-.rdp-root {
+/* :root dipasang supaya menang atas CSS bawaan library (yang dimuat belakangan) */
+:root .rdp-root {
   --rdp-accent-color: #0f5c4a;
   --rdp-accent-background-color: #d3ede4;
+  /* kolom tanggal membagi lebar kalender secara rata */
+  --rdp-day-width: auto;
+}
+
+/* kalender memenuhi lebar dialog, bukan lebar tetap */
+:root .rdp-months,
+:root .rdp-month,
+:root .rdp-month_grid {
+  width: 100%;
+  max-width: none;
 }
 
 @supports (appearance: base-select) {
@@ -56,6 +67,8 @@
   .custom-select::picker(select) {
     margin-top: 4px;
     padding: 4px;
+    max-height: 15rem;
+    overflow-y: auto;
     border: 1px solid #e6e0d6;
     border-radius: 8px;
     background: #fffefb;

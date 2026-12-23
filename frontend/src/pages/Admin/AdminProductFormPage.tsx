@@ -6,7 +6,7 @@ import { useDetailProduct } from "@/features/products/hooks/useDetailProduct";
 import { useUpdateProduct } from "@/features/products/hooks/useUpdateProduct";
 import ProductForm from "@/features/products/ProductForm";
 import type { ProductInput } from "@/features/products/schema";
-import { useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 export default function AdminProductFormPage() {
     const { id } = useParams();
@@ -17,16 +17,23 @@ export default function AdminProductFormPage() {
     const update = useUpdateProduct();
     const { toast } = useToast();
     const navigate = useNavigate();
+    const location = useLocation();
 
     if (isLoading) return <LoadingState />
     if (error) return <ErrorState message={error.message} />
 
     const mutation = isEdit ? update : create;
 
+    // kembali ke halaman sebelumnya; kalau form dibuka langsung, ke daftar produk
+    function goBack() {
+        if (location.key === "default") navigate("/admin/products")
+        else navigate(-1)
+    }
+
     function handleSubmit(data: ProductInput) {
         const onSuccess = () => {
             toast(isEdit ? "Produk diperbarui" : "Produk ditambahkan")
-            navigate("/admin/products")
+            goBack()
         }
 
         if (product) update.mutate({ id: product.id, input: data }, { onSuccess })
@@ -43,6 +50,7 @@ export default function AdminProductFormPage() {
                 isPending={mutation.isPending}
                 errorMessage={mutation.error?.message}
                 onSubmit={handleSubmit}
+                onCancel={goBack}
             />
         </>
     )

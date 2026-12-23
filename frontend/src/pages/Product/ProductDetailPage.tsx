@@ -1,5 +1,7 @@
+import { buttonClasses } from "@/components/ui/button/buttonClasses"
 import ErrorState from "@/components/ui/ErrorState"
 import LoadingState from "@/components/ui/LoadingState"
+import { useMe } from "@/features/auth/hooks/useMe"
 import AddToCartButton from "@/features/cart/AddToCartButton"
 import { useDetailProduct } from "@/features/products/hooks/useDetailProduct"
 import { formatRupiah } from "@/lib/format"
@@ -10,13 +12,15 @@ export default function ProductDetailPage() {
     const { id = "" } = useParams()
     const location = useLocation()
     const { data: product, isPending, error } = useDetailProduct(id)
+    const { data: user } = useMe()
+    const isAdmin = user?.role === "admin"
 
     if (isPending) return <LoadingState />
     if (error) return <ErrorState message={error.message} />
 
     return (
         <>
-            <Link to={{ pathname: "/", search: location.state?.search }} className="mb-4 inline-flex items-center gap-1 text-sm text-brand-600 dark:text-brand-400">
+            <Link to={location.state?.from ?? { pathname: "/", search: location.state?.search }} className="mb-4 inline-flex items-center gap-1 text-sm text-brand-600 dark:text-brand-400">
                 <ArrowLeft aria-hidden="true" className="size-4" />
                 Kembali
             </Link>
@@ -32,7 +36,16 @@ export default function ProductDetailPage() {
                         {product.stock > 0 ? `Stok: ${product.stock}` : "Stok habis"}
                     </p>
 
-                    <AddToCartButton product={product} />
+                    {isAdmin ? (
+                        <Link
+                            to={`/admin/products/${product.id}/edit`}
+                            className={buttonClasses("secondary", "mt-4 block w-full text-center")}
+                        >
+                            Ubah produk
+                        </Link>
+                    ) : (
+                        <AddToCartButton product={product} />
+                    )}
 
                     <p className="mt-4 text-sm leading-relaxed">{product.description}</p>
                 </div>
