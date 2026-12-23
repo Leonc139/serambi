@@ -2,7 +2,7 @@
 
 Toko online mini: katalog produk, keranjang, checkout, riwayat pesanan, dan panel admin untuk mengelola produk. Dibuat sebagai proyek belajar React + TypeScript dan portofolio, mulai dari frontend, API, sampai database.
 
-**Demo:** _(isi setelah deploy)_
+**Demo:** https://serambi-store.vercel.app/
 
 ## Fitur
 
