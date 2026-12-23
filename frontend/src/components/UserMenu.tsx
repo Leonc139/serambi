@@ -56,20 +56,30 @@ export default function UserMenu({ username, role }: { username: string, role: s
                     className="absolute right-0 z-20 mt-2 w-52 rounded-xl border border-gray-200 bg-white p-1 shadow-lg dark:border-gray-800 dark:bg-gray-900"
                 >
                     {role === "admin" && (
-                        <Link to="/admin/products" onClick={() => setOpen(false)} className={itemClasses}>
-                            <Store aria-hidden="true" className="size-4" />
-                            Kelola produk
-                        </Link>
+                        <>
+                            <Link to="/admin/products" onClick={() => setOpen(false)} className={itemClasses}>
+                                <Store aria-hidden="true" className="size-4" />
+                                Kelola produk
+                            </Link>
+                            <hr className="my-1 border-gray-200 dark:border-gray-800" />
+                        </>
                     )}
+
                     <Link to="/orders" onClick={() => setOpen(false)} className={itemClasses}>
                         <Package aria-hidden="true" className="size-4" />
                         Riwayat pesanan
                     </Link>
+
+                    <hr className="my-1 border-gray-200 dark:border-gray-800" />
+
                     <Link to="/account/password" onClick={() => setOpen(false)} className={itemClasses}>
                         <KeyRound aria-hidden="true" className="size-4" />
                         Ganti password
                     </Link>
                     <ThemeToggle menuClassName={itemClasses} />
+
+                    <hr className="my-1 border-gray-200 dark:border-gray-800" />
+
                     <button type="button" disabled={isPending} onClick={() => logout()} className={itemClasses}>
                         <LogOut aria-hidden="true" className="size-4" />
                         {isPending ? "Keluar..." : "Keluar"}
