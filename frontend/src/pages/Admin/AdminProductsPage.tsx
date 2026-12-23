@@ -14,7 +14,9 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 export default function AdminProductsPage() {
-    const { data: products = [], isPending, error } = useProducts();
+    const { data, isPending, error } = useProducts({ limit: 100 });
+    const products = data?.products ?? [];
+
     const { data: categories = [] } = useCategories();
     const { mutate, isPending: isDeleting } = useDeleteProduct();
     const { toast } = useToast();

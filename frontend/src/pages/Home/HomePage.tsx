@@ -5,18 +5,43 @@ import Input from "@/components/ui/Input";
 import LoadingState from "@/components/ui/LoadingState";
 import Select from "@/components/ui/Select";
 import { useCategories } from "@/features/products/hooks/useCategories";
-import { useProducts } from "@/features/products/hooks/useProducts";
+import { useInfiniteProducts } from "@/features/products/hooks/useInfiniteProducts";
 import { capitalize, formatRupiah } from "@/lib/format";
+import { useDebounce } from "@/lib/useDebounce";
+import { useInView } from "@/lib/useInView";
 import { SearchX } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 
-export default function HomePage() {
-    const { data: products, isPending, error } = useProducts()
-    const { data: categories = [] } = useCategories()
+const PAGE_SIZE = 12
 
+export default function HomePage() {
     const [params, setParams] = useSearchParams()
     const q = params.get("q") ?? ""
     const kategori = params.get("kategori") ?? ""
+
+    // kotak pencarian mengikuti URL (instan), tapi permintaan ke server ditunda
+    const debouncedQ = useDebounce(q.trim(), 400)
+
+    const {
+        data,
+        isPending,
+        error,
+        isPlaceholderData,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+    } = useInfiniteProducts({
+        q: debouncedQ,
+        category: kategori ? Number(kategori) : undefined,
+        limit: PAGE_SIZE,
+    })
+    const { data: categories = [] } = useCategories()
+
+    // penanda di ujung daftar: kalau terlihat, muat halaman berikutnya
+    const sentinelRef = useInView<HTMLDivElement>(fetchNextPage, {
+        enabled: hasNextPage && !isFetchingNextPage && !isFetchNextPageError,
+    })
 
     function setFilter(key: string, value: string) {
         setParams((prev) => {
@@ -27,13 +52,13 @@ export default function HomePage() {
     }
 
     if (isPending) return <LoadingState />
-    if (error) return <ErrorState message={error.message} />
-    if (products.length === 0) return <EmptyState message="Belum ada produk" />
+    if (!data) return <ErrorState message={error?.message ?? "Gagal memuat produk"} />
 
-    const filtered = products.filter((product) =>
-        product.name.toLowerCase().includes(q.toLowerCase()) &&
-        (!kategori || product.categoryId === Number(kategori))
-    )
+    const products = data.pages.flatMap((page) => page.products)
+    const total = data.pages[0]?.total ?? 0
+    const hasFilter = q !== "" || kategori !== ""
+
+    if (total === 0 && !hasFilter) return <EmptyState message="Belum ada produk" />
 
     return (
         <>
@@ -46,7 +71,8 @@ export default function HomePage() {
                     ))}
                 </Select>
             </div>
-            {filtered.length === 0 ? (
+
+            {products.length === 0 ? (
                 <EmptyState
                     icon={SearchX}
                     message="Produk tidak ditemukan"
@@ -54,18 +80,26 @@ export default function HomePage() {
                     action={<Button onClick={() => setParams({}, { replace: true })}>Hapus filter</Button>}
                 />
             ) : (
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {filtered.map((product) => (
-                        <li key={product.id} className="rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900">
-                            <Link to={`/products/${product.id}`} state={{ search: params.toString() }} className="block">
-                                <img src={product.imageUrl} alt={product.name} loading="lazy" className="aspect-square w-full object-contain" />
-                                <h2 className="mt-2 line-clamp-2 text-sm font-medium">{product.name}</h2>
-                                <p className="mt-1 font-bold text-brand-600 dark:text-brand-400">{formatRupiah(product.price)}</p>
-                            </Link>
-                        </li>
-                    ))}
-                </ul >
+                <>
+                    <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${isPlaceholderData ? "opacity-60 transition-opacity" : ""}`}>
+                        {products.map((product) => (
+                            <li key={product.id} className="rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900">
+                                <Link to={`/products/${product.id}`} state={{ search: params.toString() }} className="block">
+                                    <img src={product.imageUrl} alt={product.name} loading="lazy" className="aspect-square w-full object-contain" />
+                                    <h2 className="mt-2 line-clamp-2 text-sm font-medium">{product.name}</h2>
+                                    <p className="mt-1 font-bold text-brand-600 dark:text-brand-400">{formatRupiah(product.price)}</p>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
 
+                    <div ref={sentinelRef} className="py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                        {isFetchingNextPage && "Memuat produk..."}
+                        {isFetchNextPageError && (
+                            <Button variant="secondary" onClick={() => fetchNextPage()}>Coba lagi</Button>
+                        )}
+                    </div>
+                </>
             )}
         </>
     )

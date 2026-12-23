@@ -2,14 +2,20 @@ import { Router } from "express";
 import { categoryExists, createProduct, deleteProduct, findProduct, listCategories, listProducts, updateProduct } from "../storage/products";
 import { parseId } from "../lib/parseId";
 import { requireAdmin } from "../middleware/requireAdmin";
-import { productInputSchema } from "../schema";
+import { productInputSchema, productQuerySchema } from "../schema";
 import { requireAuth } from "../middleware/requireAuth";
 
 export function createProductsRouter() {
     const router = Router();
 
-    router.get("/products", async (_req, res) => {
-        res.json(await listProducts())
+    router.get("/products", async (req, res) => {
+        const result = productQuerySchema.safeParse(req.query)
+        if (!result.success) {
+            res.status(400).json({ message: "Parameter tidak valid" })
+            return
+        }
+
+        res.json(await listProducts(result.data))
     })
 
     router.get("/products/:id", async (req, res) => {

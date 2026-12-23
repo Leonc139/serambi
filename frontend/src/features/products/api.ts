@@ -1,20 +1,30 @@
-import { categorySchema, productSchema, type Category, type Product, type ProductInput } from "@/features/products/schema";
+import { categorySchema, productListSchema, productSchema, type Category, type Product, type ProductInput, type ProductList, type ProductListParams } from "@/features/products/schema";
 import { errorMessage, request } from "@/lib/request";
 import * as z from "zod";
 
-const productsSchema = z.array(productSchema)
 const categoriesSchema = z.array(categorySchema)
 
 const PRODUCT_URL = `${import.meta.env.VITE_API_URL}/products`
 const CATEGORIES_URL = `${import.meta.env.VITE_API_URL}/categories`
 
-export async function getProducts(): Promise<Product[]> {
-    const response = await request(PRODUCT_URL)
+export async function getProducts(params: ProductListParams = {}): Promise<ProductList> {
+    if (params.ids && params.ids.length === 0) return { products: [], total: 0 }
+
+    const search = new URLSearchParams()
+
+    if (params.q) search.set("q", params.q)
+    if (params.category) search.set("category", String(params.category))
+    if (params.limit) search.set("limit", String(params.limit))
+    if (params.skip) search.set("skip", String(params.skip))
+    if (params.ids) search.set("ids", params.ids.join(","))
+
+    const query = search.toString()
+    const response = await request(query ? `${PRODUCT_URL}?${query}` : PRODUCT_URL)
 
     if (!response.ok) throw new Error(await errorMessage(response, "Gagal mengambil produk"))
 
     const data = await response.json()
-    return productsSchema.parse(data)
+    return productListSchema.parse(data)
 }
 
 export async function getCategories(): Promise<Category[]> {

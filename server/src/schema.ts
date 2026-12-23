@@ -74,14 +74,30 @@ export const productInputSchema = z.object({
     categoryId: z.number().int().positive()
 })
 
+export const productQuerySchema = z.object({
+    q: z.string().trim().default(""),
+
+    // coerce: memaksa mengubah tipe
+    category: z.coerce.number().int().positive().optional(),
+    limit: z.coerce.number().int().min(1).max(100).default(12),
+    skip: z.coerce.number().int().min(0).default(0),
+    ids: z.string()
+        .regex(/^\d+(,\d+)*$/)
+        .transform((value) => value.split(",").map(Number))
+        .optional(),
+})
+
 
 /* TYPE */
 export type RegisterInput = z.infer<typeof registerSchema>
 export type ChangePassword = z.infer<typeof changePasswordSchema>
 export type DeleteAccount = z.infer<typeof deleteAccountSchema>
-export type Category = z.infer<typeof categorySchema>
+
 export type Product = z.infer<typeof productSchema>
+export type ProductQuery = z.infer<typeof productQuerySchema>
+export type ProductInput = z.infer<typeof productInputSchema>
+export type Category = z.infer<typeof categorySchema>
+
 export type CheckoutInput = z.infer<typeof checkoutSchema>
 export type Order = z.infer<typeof orderSchema>
 export type OrderDetail = z.infer<typeof orderDetailSchema>
-export type ProductInput = z.infer<typeof productInputSchema>

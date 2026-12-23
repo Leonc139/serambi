@@ -15,14 +15,15 @@ export default function CartPage() {
     const items = useCart((state) => state.items)
     const setQuantity = useCart((state) => state.setQuantity)
     const remove = useCart((state) => state.remove)
-    const { data: products, isPending, error } = useProducts()
+    const ids = items.map((item) => item.productId)
+    const { data, isPending, error } = useProducts({ ids, limit: 100 })
 
     if (isPending) return <LoadingState />
     if (error) return <ErrorState message={error.message} />
 
     // gabungkan isi keranjang (id + jumlah) dengan data produk (nama, harga, stok)
     const lines = items.flatMap((item) => {
-        const product = products.find((p) => p.id === item.productId)
+        const product = data.products.find((p) => p.id === item.productId)
         return product ? [{ product, quantity: item.quantity }] : []
     })
 

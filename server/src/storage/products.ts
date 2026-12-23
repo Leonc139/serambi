@@ -1,13 +1,43 @@
 import db from "../db";
-import { Category, categorySchema, Product, ProductInput, productSchema } from "../schema";
+import { Category, categorySchema, Product, ProductInput, ProductQuery, productSchema } from "../schema";
 
 const column = "id, name, description, price, stock, image_url AS imageUrl, category_id AS categoryId"
 
-export async function listProducts(): Promise<Product[]> {
-    const result = await db.execute(`
-        SELECT ${column} FROM products ORDER BY id
-    `)
-    return result.rows.map((row) => productSchema.parse(row))
+export async function listProducts(query: ProductQuery): Promise<{ products: Product[]; total: number }> {
+    const conditions: string[] = []
+    const args: (string | number)[] = []
+
+    if (query.q) {
+        conditions.push("name LIKE ?")
+        args.push(`%${query.q}%`)
+    }
+    if (query.category) {
+        conditions.push("category_id = ?")
+        args.push(query.category)
+    }
+
+    if (query.ids) {
+        conditions.push(`id IN (${query.ids.map(() => "?").join(", ")})`)
+        args.push(...query.ids)
+    }
+
+    const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : ""
+
+    const [list, count] = await Promise.all([
+        db.execute({
+            sql: `SELECT ${column} FROM products ${where} ORDER BY id LIMIT ? OFFSET ?`,
+            args: [...args, query.limit, query.skip],
+        }),
+        db.execute({
+            sql: `SELECT COUNT(*) AS total FROM products ${where}`,
+            args,
+        }),
+    ])
+
+    return {
+        products: list.rows.map((row) => productSchema.parse(row)),
+        total: Number(count.rows[0]?.total ?? 0),
+    }
 }
 
 export async function findProduct(id: number): Promise<Product | undefined> {

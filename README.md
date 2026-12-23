@@ -107,5 +107,4 @@ api/index.ts    pintu masuk server di Vercel
 - Pembayaran sungguhan (pesanan langsung berstatus dibuat, belum ada pembayaran)
 - Pagination dan pencarian lewat API (saat ini penyaringan dilakukan di klien)
 - Unggah gambar (admin memasukkan URL gambar)
-- Pengujian otomatis
 - Mengubah peran pengguna lewat antarmuka (saat ini lewat database)

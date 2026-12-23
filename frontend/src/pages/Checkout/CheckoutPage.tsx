@@ -20,7 +20,9 @@ const card = "rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-80
 export default function CheckoutPage() {
     // TODO 1: ambil items dari keranjang dan data produk (contek CartPage)
     const items = useCart((state) => state.items);
-    const { data: products, isPending, error } = useProducts();
+    const ids = items.map((item) => item.productId);
+    const { data, isPending, error } = useProducts({ ids, limit: 100 });
+
 
     // TODO 2: useForm dengan zodResolver (contek LoginPage)
     const {
@@ -54,7 +56,7 @@ export default function CheckoutPage() {
 
     // TODO 6: gabungkan jadi `lines`, lalu hitung `total` (contek CartPage)
     const lines = items.flatMap((item) => {
-        const product = products.find((p) => p.id === item.productId)
+        const product = data.products.find((p) => p.id === item.productId)
         return product ? [{ product, quantity: item.quantity }] : []
     });
 
