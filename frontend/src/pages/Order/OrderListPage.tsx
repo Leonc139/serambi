@@ -1,6 +1,6 @@
 import Button from "@/components/ui/button/Button";
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
-import DateRangeDialog from "@/components/ui/DateRangeDialog";
+import DateDialog from "@/components/ui/DateDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import Input from "@/components/ui/Input";
@@ -117,7 +117,15 @@ export default function OrderListPage() {
                 </ul>
             )}
 
-            <DateRangeDialog open={filterOpen} from={dari} to={sampai} onApply={applyDates} onClose={() => setFilterOpen(false)} />
+            <DateDialog
+                open={filterOpen}
+                title="Filter tanggal"
+                mode="range"
+                from={dari}
+                to={sampai}
+                onApply={applyDates}
+                onClose={() => setFilterOpen(false)}
+            />
         </>
     )
 }
