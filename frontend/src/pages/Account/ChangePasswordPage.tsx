@@ -35,7 +35,7 @@ export default function ChangePasswordPage() {
     }
 
     return (
-        <section className="mx-auto flex w-full max-w-md flex-col gap-4">
+        <section className="mx-auto flex w-full flex-col gap-4">
             <Link to="/" className="flex items-center gap-2 self-start text-sm text-gray-500 hover:text-brand-600 dark:text-gray-400 dark:hover:text-brand-400">
                 <CircleArrowLeft aria-hidden="true" className="size-4" />
                 Kembali ke daftar
