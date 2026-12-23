@@ -16,7 +16,11 @@ const CartPage = lazy(() => import("@/pages/Cart/CartPage"))
 const CheckoutPage = lazy(() => import("@/pages/Checkout/CheckoutPage"))
 const OrderListPage = lazy(() => import("@/pages/Order/OrderListPage"))
 const OrderDetailPage = lazy(() => import("@/pages/Order/OrderDetailPage"))
+
+{/* ADMIN */}
 const AdminProductsPage = lazy(() => import("@/pages/Admin/AdminProductsPage"))
+const AdminProductNewPage = lazy(() => import("@/pages/Admin/AdminProductNewPage"))
+
 
 function App() {
   return (
@@ -42,6 +46,7 @@ function App() {
 
         <Route element={<AdminRoute />}>
           <Route path="/admin/products" element={<AdminProductsPage />} />
+          <Route path="/admin/products/new" element={<AdminProductNewPage />} />
         </Route>
 
         {/* alamat tidak dikenal */}

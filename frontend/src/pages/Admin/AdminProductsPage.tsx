@@ -1,4 +1,3 @@
-import Button from "@/components/ui/button/Button";
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
@@ -9,7 +8,8 @@ import { useCategories } from "@/features/products/hooks/useCategories";
 import { useDeleteProduct } from "@/features/products/hooks/useDeleteProduct";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import type { Product } from "@/features/products/schema";
-import { formatRupiah } from "@/lib/format";
+import { capitalize, formatRupiah } from "@/lib/format";
+import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
@@ -64,25 +64,37 @@ export default function AdminProductsPage() {
                             alt={product.name}
                             className="size-16 shrink-0 rounded-lg object-cover"
                         />
-                        <div className="min-w-0 flex-1">
-                            <p className="truncate font-medium">{product.name}</p>
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                            <p className="line-clamp-2 wrap-break-word font-medium" title={product.name}>{product.name}</p>
                             <p className="text-sm text-gray-500 dark:text-gray-400">
-                                {categoryName(product.categoryId)} · Stok {product.stock}
+                                {capitalize(categoryName(product.categoryId))}
                             </p>
-                            <p className="font-bold text-brand-600 dark:text-brand-400">
+                            <p className={product.stock === 0
+                                ? "text-sm font-medium text-red-600 dark:text-red-400"
+                                : "text-sm text-gray-500 dark:text-gray-400"}
+                            >
+                                Stok {product.stock}
+                            </p>
+                            <p className="pt-1 font-bold text-brand-600 dark:text-brand-400">
                                 {formatRupiah(product.price)}
                             </p>
                         </div>
-                        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                        <div className="flex shrink-0 flex-col gap-2">
                             <Link
                                 to={`/admin/products/${product.id}/edit`}
-                                className={buttonClasses("secondary", "text-center")}
+                                aria-label={`Ubah ${product.name}`}
+                                className="flex size-9 items-center justify-center rounded-md border border-brand-400 bg-white text-gray-700 hover:bg-brand-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                             >
-                                Ubah
+                                <Pencil aria-hidden="true" className="size-4" />
                             </Link>
-                            <Button variant="danger" onClick={() => setTarget(product)}>
-                                Hapus
-                            </Button>
+                            <button
+                                type="button"
+                                aria-label={`Hapus ${product.name}`}
+                                onClick={() => setTarget(product)}
+                                className="flex size-9 cursor-pointer items-center justify-center rounded-md bg-red-600 text-white hover:bg-red-700"
+                            >
+                                <Trash2 aria-hidden="true" className="size-4" />
+                            </button>
                         </div>
                     </li>
                 ))}
