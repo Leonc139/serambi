@@ -55,6 +55,7 @@ export const orderItemSchema = z.object({
     productId: z.number(),
     name: z.string(),
     price: z.number().int(),
+    imageUrl: z.string(),
     quantity: z.number().int().positive().max(99)
 })
 

@@ -2,7 +2,7 @@ import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
 import { useDetailOrder } from "@/features/orders/hooks/useDetailOrder";
 import { formatRupiah } from "@/lib/format";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Package } from "lucide-react";
 import { Link, useParams } from "react-router";
 
 export default function OrderDetailPage() {
@@ -36,11 +36,26 @@ export default function OrderDetailPage() {
 
             <section className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
                 <h2 className="mb-2 font-semibold">Barang</h2>
-                <ul className="space-y-2 text-sm">
+                <ul className="space-y-3 text-sm">
                     {order.items.map((item) => (
-                        <li key={item.productId} className="flex justify-between gap-3">
-                            <span>{item.name}</span>
-                            <span className="shrink-0">{item.quantity} × {formatRupiah(item.price)}</span>
+                        <li key={item.productId} className="flex items-center gap-3">
+                            {item.imageUrl ? (
+                                <img
+                                    src={item.imageUrl}
+                                    alt={item.name}
+                                    loading="lazy"
+                                    className="size-14 shrink-0 rounded-lg bg-gray-50 object-contain dark:bg-gray-800"
+                                />
+                            ) : (
+                                <div aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400 dark:bg-gray-800">
+                                    <Package className="size-6" />
+                                </div>
+                            )}
+                            <div className="min-w-0 flex-1">
+                                <p className="line-clamp-2">{item.name}</p>
+                                <p className="text-gray-500 dark:text-gray-400">{item.quantity} × {formatRupiah(item.price)}</p>
+                            </div>
+                            <span className="shrink-0 font-medium">{formatRupiah(item.price * item.quantity)}</span>
                         </li>
                     ))}
                 </ul>

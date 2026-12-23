@@ -70,6 +70,7 @@ export async function initDb() {
             product_id INTEGER NOT NULL,
             name TEXT NOT NULL,
             price INTEGER NOT NULL,
+            image_url TEXT NOT NULL DEFAULT '',
             quantity INTEGER NOT NULL
         )
     `);
